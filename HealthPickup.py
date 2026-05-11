@@ -1,31 +1,25 @@
+# Health Pickup class
+__author__ = "Alex_Shaikh"
+__version__ = "5.7.26"
+
 import pygame
-class HealthPickup(pygame.sprite.Sprite):
+
+from gameObject import gameObject
+class HealthPickup(gameObject):# inherits gameObject
     def __init__(self, type, alive, x, y,width,image,SCALE):
-        pygame.sprite.Sprite.__init__(self)
-        self.type = type
+        self.type = type # type of object
         self.alive = alive
-        self.x = x
-        self.y = y
-        self.width = width
+        self.x = x# x pos
+        self.y = y# y pos
+        self.width = width # pickup width
         self.centerY = self.y+self.width/2
         self.centerX = self.x+self.width/2
-        self.image = image
-        self.imageWidth = self.image.get_width()
-        self.imageHeight = self.image.get_height()
-        self.widthToHeight = self.imageHeight / self.imageWidth
+        self.image = image # image
+        self.imageWidth = self.image.get_width() # pixel width of image
+        self.imageHeight = self.image.get_height()# pixel height of image
+        self.widthToHeight = self.imageHeight / self.imageWidth # ratio of width to height
         self.rect = pygame.rect.Rect(x,y,width,width)
         self.SCALE = SCALE
-        self.scaleRect = pygame.rect.Rect(int(x*SCALE),int(y*SCALE),int(width*SCALE),int(width*SCALE))
+        self.scaleRect = pygame.rect.Rect(int(x*SCALE),int(y*SCALE),int(width*SCALE),int(width*SCALE)) # rect to draw on the minimap in display size
         self.drawWidth = int(self.width * self.SCALE)
-
-
-    def getColumn(self, column,rect):
-        # print("drawing %d column"% column)
-        columnImage = self.image.subsurface(pygame.Rect(column,0,1,self.imageHeight))
-        scaledImage = pygame.transform.scale(columnImage,(rect.width,rect.height))
-        return scaledImage
-    def getArea(self,startCol,endCol, rect):
-        # print(endCol-startCol)
-        areaImage = self.image.subsurface(pygame.Rect(startCol,0,(endCol-startCol),self.imageHeight))
-        scaledImage = pygame.transform.scale(areaImage,(rect.width,rect.height))
-        return scaledImage
+        gameObject.__init__(self,image)
