@@ -22,5 +22,8 @@ Max Health: Changes how much maximum health you have. This works in combination 
 Show Enemies: Whether to show enemies on the map or not.
 
 The walls get kind of grainy up close but I don't really want to spend the time to fix it.
+Enemies can also stack on top of each other at the moment but the damage system and shooting still works the same and is functioning. It is just visually different. It would be difficult to implement enemies interacting and avoiding with each other especially considering they are all moving at the same time.
+
+Change the __User__ variable at the top of main.py to change what name is saved on the leaderboard.
 
 Good Luck!!
